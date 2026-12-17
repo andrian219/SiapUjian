@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" alt="Logo SiapUjian" width="140">
+</p>
+
 # SiapUjian — Ujian Sekolah Daring (Gratis)
 
 <p align="center">
