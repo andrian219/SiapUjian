@@ -1,5 +1,13 @@
 # SiapUjian — Ujian Sekolah Daring (Gratis)
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-blue.svg" alt="Lisensi MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/andrian219/SiapUjian/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Unduh_Paket-ZIP-1DB954?style=for-the-badge" alt="Unduh paket SiapUjian" height="40"></a>
+</p>
+
 SiapUjian adalah aplikasi ujian daring untuk sekolah. Guru dapat membuat ujian, siswa mengerjakan ujian melalui telepon genggam atau laptop dengan menggunakan kode personal, nilai pilihan ganda dihitung secara otomatis, dan rekap nilai dapat diunduh dalam format Excel. Seluruhnya berjalan secara gratis dengan menggunakan akun Google milik Anda sendiri, tanpa server berbayar.
 
 **Fitur Utama**
@@ -68,3 +76,7 @@ Perkiraan waktu: 10 menit. Dilakukan satu kali saja.
 - Seluruh data tersimpan di Spreadsheet yang Anda buat pada Bagian A — sheet Siswa, Ujian, Soal, dan Peserta dibuat secara otomatis. Gambar soal tersimpan di folder Drive bernama **SiapUjian Gambar Soal**.
 - Kode peserta hanya dapat digunakan untuk masuk **satu kali**. Siswa yang keluar atau terkunci hanya dapat masuk kembali setelah di-**Reset** oleh guru dari halaman Rekap.
 - Apabila di kemudian hari terdapat pembaruan berkas `Code.gs`, tempel ulang kodenya, kemudian terbitkan ulang dengan cara: **Deploy > Kelola deployment > ikon pensil > Versi: Versi baru > Deploy**. Alamat aplikasi web tidak berubah, sehingga `index.html` tidak perlu diubah.
+
+## Lisensi
+
+Proyek ini dilisensikan di bawah Lisensi MIT. Lihat berkas [LICENSE](LICENSE) untuk keterangan lengkap.
