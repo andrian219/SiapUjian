@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/andrian219/SiapUjian/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Unduh_Paket-ZIP-1DB954?style=for-the-badge" alt="Unduh paket SiapUjian" height="40"></a>
+  <a href="https://trakteer.id/riel283"><img src="https://img.shields.io/badge/Dukung_di-Trakteer-BF1E2E?style=for-the-badge" alt="Dukung di Trakteer" height="40"></a>
 </p>
 
 SiapUjian adalah aplikasi ujian daring untuk sekolah. Guru dapat membuat ujian, siswa mengerjakan ujian melalui telepon genggam atau laptop dengan menggunakan kode personal, nilai pilihan ganda dihitung secara otomatis, dan rekap nilai dapat diunduh dalam format Excel. Seluruhnya berjalan secara gratis dengan menggunakan akun Google milik Anda sendiri, tanpa server berbayar.
