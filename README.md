@@ -2,7 +2,7 @@
 
 SiapUjian adalah aplikasi ujian daring untuk sekolah. Guru dapat membuat ujian, siswa mengerjakan ujian melalui telepon genggam atau laptop dengan menggunakan kode personal, nilai pilihan ganda dihitung secara otomatis, dan rekap nilai dapat diunduh dalam format Excel. Seluruhnya berjalan secara gratis dengan menggunakan akun Google milik Anda sendiri, tanpa server berbayar.
 
-**Fitur utama**
+**Fitur Utama**
 
 - Soal pilihan ganda, esai, atau campuran; jumlah soal, mata pelajaran, dan durasi diatur oleh guru
 - Esai berpedoman dinilai secara otomatis; tersedia bobot per soal dan peringkat kelas
@@ -12,7 +12,7 @@ SiapUjian adalah aplikasi ujian daring untuk sekolah. Guru dapat membuat ujian, 
 - Soal bergambar didukung; soal campuran Arab–Latin ditampilkan dengan benar
 - Rekap nilai lengkap dengan unduhan Excel
 
-**Yang Anda butuhkan**
+**Kebutuhan**
 
 1. Akun Google (untuk Apps Script dan Spreadsheet)
 2. Tempat untuk menampilkan satu berkas HTML (panduan ini menggunakan GitHub Pages, gratis)
@@ -36,7 +36,7 @@ Perkiraan waktu: 10 menit. Dilakukan satu kali saja.
    - Jalankan sebagai: **Saya**
    - Siapa yang memiliki akses: **Siapa saja**
 
-   Klik **Deploy**. Saat Google meminta izin: pilih akun Anda; apabila muncul peringatan "Google belum memverifikasi aplikasi ini", klik **Lanjutan** > **Buka SiapUjian (tidak aman)** — aman, karena ini adalah aplikasi buatan Anda sendiri — kemudian klik **Izinkan**.
+   Klik **Deploy**. Saat Google meminta izin: pilih akun Anda; apabila muncul peringatan "Google belum memverifikasi aplikasi ini", klik **Lanjutan** > **Buka SiapUjian (tidak aman)** — hal ini aman karena aplikasi tersebut merupakan buatan Anda sendiri — kemudian klik **Izinkan**.
 8. Setelah berhasil, akan muncul **URL aplikasi web** (alamat panjang yang diawali `https://script.google.com/macros/s/...`). **Salin dan simpan alamat ini** untuk digunakan pada Bagian B.
 
 ## Bagian B — Memasang Situs
@@ -52,7 +52,7 @@ Perkiraan waktu: 10 menit. Dilakukan satu kali saja.
 
    *Catatan: repository memang bersifat publik, dan hal itu aman — di dalam `index.html` tidak terdapat kata sandi dan tidak terdapat data siswa. Kata sandi guru tersimpan di Apps Script milik Anda, dan seluruh data tersimpan di Spreadsheet milik Anda sendiri.*
 
-   Alternatif selain GitHub: berkas yang sama dapat diseret dan dilepas ke Cloudflare Pages atau Netlify Drop.
+   Alternatif selain GitHub: berkas yang sama dapat diunggah ke Cloudflare Pages atau Netlify Drop.
 
 ## Bagian C — Penggunaan Pertama
 
@@ -60,7 +60,7 @@ Perkiraan waktu: 10 menit. Dilakukan satu kali saja.
 2. Klik **Masuk sebagai Guru**, kemudian isi kata sandi dari Bagian A langkah 5.
 3. Pada menu **Pengaturan**, isi nama sekolah Anda. Anda juga dapat mengganti kata sandi guru di sana.
 4. Tambahkan data siswa (diketik langsung atau diimpor dari Excel/CSV — formatnya: NIS, Nama, Kelas; lihat contoh pada `Daftar_Siswa_Contoh.csv`).
-5. Buat ujian, tambahkan soal (diketik langsung, diimpor dari Excel, atau diunggah sebagai berkas Word — contoh format tersedia pada `Soal_Matematika_Contoh.xlsx`), kemudian bagikan kode peserta kepada siswa. Selesai — ujian siap digunakan.
+5. Buat ujian, tambahkan soal (diketik langsung, diimpor dari Excel, atau diunggah sebagai berkas Word — contoh format tersedia pada `Soal_Matematika_Contoh.xlsx`), kemudian bagikan kode peserta kepada siswa. Dengan demikian, ujian siap digunakan.
 
 ## Catatan penting
 
