@@ -1,90 +1,92 @@
-<p align="center">
-  <img src="docs/logo.svg" alt="Logo SiapUjian" width="140">
-</p>
-
-# SiapUjian — Ujian Sekolah Daring (Gratis)
+<p align="center"><a href="README.md">English</a> | <a href="README.id.md">Bahasa Indonesia</a></p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-blue.svg" alt="Lisensi MIT"></a>
+  <img src="docs/logo.svg" alt="SiapUjian logo" width="140">
+</p>
+
+# SiapUjian — Online School Examinations (Free)
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/andrian219/SiapUjian/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Unduh_Paket-ZIP-1DB954?style=for-the-badge" alt="Unduh paket SiapUjian" height="40"></a>
+  <a href="https://github.com/andrian219/SiapUjian/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download_Package-ZIP-1DB954?style=for-the-badge" alt="Download the SiapUjian package" height="40"></a>
 </p>
 
-SiapUjian adalah aplikasi ujian daring untuk sekolah. Guru dapat membuat ujian, siswa mengerjakan ujian melalui telepon genggam atau laptop dengan menggunakan kode personal, nilai pilihan ganda dihitung secara otomatis, dan rekap nilai dapat diunduh dalam format Excel. Seluruhnya berjalan secara gratis dengan menggunakan akun Google milik Anda sendiri, tanpa server berbayar.
+SiapUjian is an online examination application for schools. Teachers can create examinations, students take them through a mobile phone or laptop using a personal code, multiple-choice scores are calculated automatically, and score summaries can be downloaded in Excel format. It all runs free of charge using your own Google account, without a paid server.
 
-**Fitur Utama**
+**Key Features**
 
-- Soal pilihan ganda, esai, atau campuran; jumlah soal, mata pelajaran, dan durasi diatur oleh guru
-- Esai berpedoman dinilai secara otomatis; tersedia bobot per soal dan peringkat kelas
-- Siswa masuk dengan kode personal acak yang dibuat baru pada setiap ujian dan hanya dapat digunakan satu kali
-- Anti-kecurangan: keluar dari halaman satu kali akan memicu peringatan; dua kali akan menyebabkan ujian terkunci dan terkumpul secara otomatis
-- Impor data siswa dari Excel/CSV; soal dapat diketik, diimpor dari Excel, atau diunggah sebagai berkas Word
-- Soal bergambar didukung; soal campuran Arab–Latin ditampilkan dengan benar
-- Rekap nilai lengkap dengan unduhan Excel
+- Multiple-choice, essay, or mixed questions; the number of questions, subject, and duration are set by the teacher
+- Guided essays are graded automatically; per-question weights and class rankings are available
+- Students sign in with a random personal code created anew for each examination and usable only once
+- Anti-cheating: leaving the page once triggers a warning; twice causes the examination to lock and submit automatically
+- Import student data from Excel/CSV; questions can be typed, imported from Excel, or uploaded as a Word file
+- Questions with images are supported; mixed Arabic–Latin questions display correctly
+- Complete score summaries with Excel download
 
-**Kebutuhan**
+**Requirements**
 
-1. Akun Google (untuk Apps Script dan Spreadsheet)
-2. Tempat untuk menampilkan satu berkas HTML (panduan ini menggunakan GitHub Pages, gratis)
+1. A Google account (for Apps Script and Spreadsheet)
+2. A place to display one HTML file (this guide uses GitHub Pages, free of charge)
 
-Isi paket ini: `index.html` (situs), `Code.gs` (bagian belakang atau *backend*), `Daftar_Siswa_Contoh.csv` dan `Soal_Matematika_Contoh.xlsx` (contoh format impor).
+Package contents: `index.html` (the website), `Code.gs` (the backend), `Daftar_Siswa_Contoh.csv` and `Soal_Matematika_Contoh.xlsx` (example import formats).
 
 ---
 
-## Bagian A — Memasang Bagian Belakang (Google Apps Script)
+## Part A — Installing the Backend (Google Apps Script)
 
-Perkiraan waktu: 10 menit. Dilakukan satu kali saja.
+Estimated time: 10 minutes. Done only once.
 
-1. Buka [drive.google.com](https://drive.google.com), kemudian buat **Spreadsheet baru** (tombol Baru > Google Spreadsheet). Beri nama, misalnya `Database SiapUjian`. Spreadsheet inilah yang akan menyimpan seluruh data Anda.
-2. Pada Spreadsheet tersebut, klik menu **Ekstensi > Apps Script**. Tab editor akan terbuka. (Apabila muncul pesan kesalahan, pastikan peramban hanya masuk ke satu akun Google.)
-3. Pada editor, klik berkas `Code.gs` di panel kiri. Klik area kode, tekan **Ctrl+A**, kemudian **Delete** untuk mengosongkan isinya.
-4. Buka berkas `Code.gs` dari paket ini (dengan Notepad), tekan **Ctrl+A**, kemudian **Ctrl+C**. Kembali ke editor, tekan **Ctrl+V**, kemudian **Ctrl+S** untuk menyimpan.
-5. **Atur kata sandi guru:** di panel kiri editor, klik ikon gerigi **Pengaturan proyek**, gulir ke bagian **Properti skrip**, kemudian klik **Tambahkan properti skrip**. Isi kolom Properti dengan `GURU_PASSWORD` dan kolom Nilai dengan kata sandi pilihan Anda. Klik **Simpan properti skrip**.
-6. **Izin akses Drive** (agar soal bergambar dapat diunggah): kembali ke editor kode, pada daftar fungsi di bagian atas pilih **`otorisasiDrive`**, klik **Jalankan**, kemudian izinkan akses yang diminta.
-7. **Terbitkan:** klik tombol **Deploy** di kanan atas > **Deployment baru** > klik ikon gerigi di samping "Pilih jenis" > pilih **Aplikasi web**. Isi:
-   - Deskripsi: `SiapUjian`
-   - Jalankan sebagai: **Saya**
-   - Siapa yang memiliki akses: **Siapa saja**
+1. Open [drive.google.com](https://drive.google.com), then create a **new Spreadsheet** (New button > Google Spreadsheet). Give it a name, for example `Database SiapUjian`. This Spreadsheet will store all of your data.
+2. In that Spreadsheet, click the **Extensions > Apps Script** menu. The editor tab will open. (If an error message appears, make sure the browser is signed in to only one Google account.)
+3. In the editor, click the `Code.gs` file in the left panel. Click the code area, press **Ctrl+A**, then **Delete** to empty it.
+4. Open the `Code.gs` file from this package (with Notepad), press **Ctrl+A**, then **Ctrl+C**. Return to the editor, press **Ctrl+V**, then **Ctrl+S** to save.
+5. **Set the teacher password:** in the editor's left panel, click the gear icon **Project Settings**, scroll to the **Script properties** section, then click **Add script property**. Fill the Property column with `GURU_PASSWORD` and the Value column with a password of your choice. Click **Save script properties**.
+6. **Drive access permission** (so questions with images can be uploaded): return to the code editor, in the function list at the top select **`otorisasiDrive`**, click **Run**, then allow the requested access.
+7. **Publish:** click the **Deploy** button at the top right > **New deployment** > click the gear icon beside "Select type" > select **Web app**. Fill in:
+   - Description: `SiapUjian`
+   - Execute as: **Me**
+   - Who has access: **Anyone**
 
-   Klik **Deploy**. Saat Google meminta izin: pilih akun Anda; apabila muncul peringatan "Google belum memverifikasi aplikasi ini", klik **Lanjutan** > **Buka SiapUjian (tidak aman)** — hal ini aman karena aplikasi tersebut merupakan buatan Anda sendiri — kemudian klik **Izinkan**.
-8. Setelah berhasil, akan muncul **URL aplikasi web** (alamat panjang yang diawali `https://script.google.com/macros/s/...`). **Salin dan simpan alamat ini** untuk digunakan pada Bagian B.
+   Click **Deploy**. When Google asks for permission: select your account; if a warning "Google hasn't verified this app" appears, click **Advanced** > **Go to SiapUjian (unsafe)** — this is safe because the application is your own creation — then click **Allow**.
+8. After it succeeds, a **web app URL** will appear (a long address beginning `https://script.google.com/macros/s/...`). **Copy and save this address** for use in Part B.
 
-## Bagian B — Memasang Situs
+## Part B — Installing the Website
 
-1. Buka berkas `index.html` dari paket ini dengan editor teks (Notepad / TextEdit / VS Code).
-2. Tekan **Ctrl+F**, cari tulisan `TEMPEL_ALAMAT_WEB_APP_KAMU_DI_SINI`, kemudian ganti tulisan tersebut dengan URL aplikasi web dari Bagian A langkah 8. Simpan berkasnya. (Apabila langkah ini dilewati, situs akan menampilkan peringatan bahwa situs belum disambungkan.)
-3. Tampilkan situs melalui GitHub Pages (gratis):
-   - Buat akun di [github.com](https://github.com) apabila belum memilikinya.
-   - Buat **repository baru**: beri nama, misalnya `siapujian`, pilih **Public**, kemudian klik Create repository.
-   - Pada halaman repo, klik **uploading an existing file**, pilih berkas `index.html` tersebut, kemudian klik **Commit changes**.
-   - Buka **Settings > Pages**. Pada bagian Source, pilih **Deploy from a branch**, Branch: **main**, folder **/ (root)**, kemudian **Save**.
-   - Tunggu sekitar 1 menit. Alamat situs Anda akan muncul di halaman tersebut, dalam bentuk: `https://namapengguna.github.io/siapujian/`
+1. Open the `index.html` file from this package with a text editor (Notepad / TextEdit / VS Code).
+2. Press **Ctrl+F**, find the text `TEMPEL_ALAMAT_WEB_APP_KAMU_DI_SINI`, then replace that text with the web app URL from Part A step 8. Save the file. (If this step is skipped, the website will display a warning that it is not yet connected.)
+3. Display the website through GitHub Pages (free of charge):
+   - Create an account at [github.com](https://github.com) if you do not already have one.
+   - Create a **new repository**: give it a name, for example `siapujian`, select **Public**, then click Create repository.
+   - On the repository page, click **uploading an existing file**, select that `index.html` file, then click **Commit changes**.
+   - Open **Settings > Pages**. In the Source section, select **Deploy from a branch**, Branch: **main**, folder **/ (root)**, then **Save**.
+   - Wait about 1 minute. Your website address will appear on that page, in the form: `https://username.github.io/siapujian/`
 
-   *Catatan: repository memang bersifat publik, dan hal itu aman — di dalam `index.html` tidak terdapat kata sandi dan tidak terdapat data siswa. Kata sandi guru tersimpan di Apps Script milik Anda, dan seluruh data tersimpan di Spreadsheet milik Anda sendiri.*
+   *Note: the repository is indeed public, and that is safe — inside `index.html` there is no password and no student data. The teacher password is stored in your Apps Script, and all data is stored in your own Spreadsheet.*
 
-   Alternatif selain GitHub: berkas yang sama dapat diunggah ke Cloudflare Pages atau Netlify Drop.
+   Alternatives to GitHub: the same file can be uploaded to Cloudflare Pages or Netlify Drop.
 
-## Bagian C — Penggunaan Pertama
+## Part C — First Use
 
-1. Buka alamat situs Anda.
-2. Klik **Masuk sebagai Guru**, kemudian isi kata sandi dari Bagian A langkah 5.
-3. Pada menu **Pengaturan**, isi nama sekolah Anda. Anda juga dapat mengganti kata sandi guru di sana.
-4. Tambahkan data siswa (diketik langsung atau diimpor dari Excel/CSV — formatnya: NIS, Nama, Kelas; lihat contoh pada `Daftar_Siswa_Contoh.csv`).
-5. Buat ujian, tambahkan soal (diketik langsung, diimpor dari Excel, atau diunggah sebagai berkas Word — contoh format tersedia pada `Soal_Matematika_Contoh.xlsx`), kemudian bagikan kode peserta kepada siswa. Dengan demikian, ujian siap digunakan.
+1. Open your website address.
+2. Click **Sign in as Teacher**, then enter the password from Part A step 5.
+3. In the **Settings** menu, enter your school name. You can also change the teacher password there.
+4. Add student data (typed directly or imported from Excel/CSV — the format: NIS, Name, Class; see the example in `Daftar_Siswa_Contoh.csv`).
+5. Create an examination, add questions (typed directly, imported from Excel, or uploaded as a Word file — an example format is available in `Soal_Matematika_Contoh.xlsx`), then share the participant codes with students. The examination is then ready to use.
 
-## Catatan penting
+## Important Notes
 
-- **Satu salinan untuk satu sekolah.** Setiap guru memasang salinannya sendiri sesuai panduan ini, agar data setiap sekolah tersimpan di akun Google masing-masing dan tidak tercampur.
-- Seluruh data tersimpan di Spreadsheet yang Anda buat pada Bagian A — sheet Siswa, Ujian, Soal, dan Peserta dibuat secara otomatis. Gambar soal tersimpan di folder Drive bernama **SiapUjian Gambar Soal**.
-- Kode peserta hanya dapat digunakan untuk masuk **satu kali**. Siswa yang keluar atau terkunci hanya dapat masuk kembali setelah di-**Reset** oleh guru dari halaman Rekap.
-- Apabila di kemudian hari terdapat pembaruan berkas `Code.gs`, tempel ulang kodenya, kemudian terbitkan ulang dengan cara: **Deploy > Kelola deployment > ikon pensil > Versi: Versi baru > Deploy**. Alamat aplikasi web tidak berubah, sehingga `index.html` tidak perlu diubah.
+- **One copy for one school.** Each teacher installs their own copy following this guide, so each school's data is stored in its own Google account and does not get mixed.
+- All data is stored in the Spreadsheet you created in Part A — the Siswa, Ujian, Soal, and Peserta sheets are created automatically. Question images are stored in a Drive folder named **SiapUjian Gambar Soal**.
+- A participant code can be used to sign in only **once**. A student who leaves or is locked out can sign in again only after being **Reset** by the teacher from the Summary page.
+- If a `Code.gs` file update appears later, paste the code again, then republish by: **Deploy > Manage deployments > pencil icon > Version: New version > Deploy**. The web app address does not change, so `index.html` does not need to be changed.
 
-## Lisensi
+## License
 
-Proyek ini dilisensikan di bawah Lisensi MIT. Lihat berkas [LICENSE](LICENSE) untuk keterangan lengkap.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for full details.
 
-## Dukung
+## Support
 
-<p align="center"><a href="https://trakteer.id/riel283"><img src="https://img.shields.io/badge/Dukung_di-Trakteer-BF1E2E?style=for-the-badge" alt="Dukung di Trakteer" height="40"></a></p>
+<p align="center"><a href="https://trakteer.id/riel283"><img src="https://img.shields.io/badge/Support_on-Trakteer-BF1E2E?style=for-the-badge" alt="Support on Trakteer" height="40"></a></p>
