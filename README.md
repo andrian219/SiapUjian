@@ -14,7 +14,7 @@
   <a href="https://github.com/andrian219/SiapUjian/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download_Package-ZIP-1DB954?style=for-the-badge" alt="Download the SiapUjian package" height="40"></a>
 </p>
 
-SiapUjian is an online examination application for schools. Teachers can create examinations, students take them through a mobile phone or laptop using a personal code, multiple-choice scores are calculated automatically, and score summaries can be downloaded in Excel format. It all runs free of charge using your own Google account, without a paid server.
+SiapUjian is an online examination application for schools. **Live application: https://exam.riellabs.web.id/** — many schools can use it, each teacher registers independently, students enter with a Teacher Code and a Personal Exam Code, and the interface is available in formal Indonesian and English with a built-in Help guide. Teachers can create examinations, students take them through a mobile phone or laptop using a personal code, multiple-choice scores are calculated automatically, and score summaries can be downloaded in Excel format. It all runs free of charge using your own Google account, without a paid server.
 
 **Key Features**
 
