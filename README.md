@@ -1,7 +1,7 @@
 <p align="center"><a href="README.md">English</a> | <a href="README.id.md">Bahasa Indonesia</a></p>
 
 <p align="center">
-  <img src="docs/logo.svg" alt="SiapUjian logo" width="140">
+  <img src="docs/logo.png" alt="SiapUjian logo" width="140">
 </p>
 
 # SiapUjian — Online School Examinations (Free)
