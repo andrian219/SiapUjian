@@ -1,0 +1,391 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiapUjian — Ujian daring untuk sekolah</title><link rel="icon" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Amiri&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:linear-gradient(160deg,#eefaf3,#f7fbf8 45%,#e7f6ee);color:#123528;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 96px}.wide{max-width:860px}
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}.top img{width:42px;height:42px;border-radius:12px}.top b{font-size:22px}.top b span{color:#0a9d63}.top small{display:block;color:#5b7a6a;font-weight:600}
+.lang{margin-left:auto;display:flex;gap:6px}.lang button,.chip{border:1px solid #bfe6d2;background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer;color:#0b6b45}.lang button.on{background:#0a9d63;color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#eafff3,#d9f5e6);border:1px solid #c9ecd9;border-radius:26px;padding:26px 22px;margin-bottom:16px}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#0a9d6355,transparent 70%)}
+.hero h1{margin:0 0 8px;font-size:32px;line-height:1.15}.hero p{margin:0;color:#41685a;font-weight:600}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#fff;border:1px solid #dcefe4;border-radius:22px;padding:20px;box-shadow:0 10px 28px #0a9d6314}
+.role .card{cursor:pointer;text-align:left;font:inherit}.role .card:hover{border-color:#0a9d63}
+.ic{width:56px;height:56px;border-radius:18px;background:#dcf6e9;display:grid;place-items:center;font-size:28px;margin-bottom:12px}
+.card h2{margin:0 0 6px;font-size:20px}.card p{margin:0;color:#5b7a6a;font-weight:600;font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:linear-gradient(135deg,#0bb673,#078a55);color:#fff;font:inherit;font-weight:800;cursor:pointer;margin-top:14px}
+.btn2{display:block;width:100%;border:1px solid #bfe6d2;border-radius:16px;padding:14px;background:#fff;color:#0b6b45;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}
+.btn.sm,.btn2.sm{width:auto;display:inline-block;padding:9px 14px;margin:4px 4px 0 0;font-size:14px}
+label{display:block;font-weight:800;margin:14px 0 6px;font-size:14px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #cfe8da;border-radius:14px;font:inherit;background:#fff}
+.tabs{display:flex;background:#e3f4ea;border-radius:14px;padding:4px;margin:12px 0}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;color:#41685a}.tabs button.on{background:#0a9d63;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.stat{font-size:30px;font-weight:800;color:#078a55}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.menu .card{cursor:pointer;text-align:center;padding:16px 8px}.menu .ic{margin:0 auto 8px;width:48px;height:48px;font-size:24px}.menu b{font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e6f2ec}.row:last-child{border:0}.grow{flex:1;min-width:0}.muted{color:#5b7a6a;font-size:13px;font-weight:600}
+.pill{display:inline-block;background:#dcf6e9;color:#0b6b45;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.pill.warn{background:#fff1d6;color:#8a5a00}.pill.bad{background:#ffe1e1;color:#9b1c1c}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid #dcefe4;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;font:inherit;font-size:11px;font-weight:800;color:#5b7a6a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.nav button span{font-size:20px}.nav button.on{color:#078a55}
+.opt{display:block;width:100%;text-align:left;border:1px solid #cfe8da;background:#fff;border-radius:14px;padding:13px 14px;margin-top:10px;font:inherit;cursor:pointer}.opt.sel{border-color:#0a9d63;background:#eafff3;font-weight:700}
+.qnav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.qnav button{width:38px;height:38px;border-radius:11px;border:1px solid #cfe8da;background:#fff;font:inherit;font-weight:800;cursor:pointer}.qnav button.done{background:#0a9d63;color:#fff}.qnav button.flag{background:#ffb020;color:#fff}.qnav button.cur{outline:3px solid #0a9d6355}
+.timer{font-weight:800;background:#0a9d63;color:#fff;border-radius:999px;padding:7px 14px}
+.alert{background:#fff8e6;border:1px solid #ffe1a8;border-radius:14px;padding:12px 14px;font-weight:700;margin:12px 0}
+.err{background:#ffecec;border:1px solid #ffc4c4;border-radius:14px;padding:12px 14px;font-weight:700;margin:12px 0}
+.ok{background:#eafff3;border:1px solid #bfe6d2;border-radius:14px;padding:12px 14px;font-weight:700;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid #e6f2ec;text-align:left}
+.rtl{direction:rtl;text-align:right;font-family:Amiri,serif;font-size:20px}
+.qimg{max-width:100%;border-radius:14px;margin:10px 0}
+.switch{display:flex;align-items:center;gap:10px;font-weight:700;margin:12px 0}.switch input{width:auto;transform:scale(1.4)}
+h2.sec{margin:22px 0 10px}details{margin:10px 0}summary{font-weight:800;cursor:pointer}
+.foot{text-align:center;color:#5b7a6a;font-weight:600;font-size:13px;margin-top:22px}
+@media(max-width:420px){.hero h1{font-size:27px}.menu{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><div class="wrap" id="app"></div><div id="nav"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=localStorage.su_lang||'id',token=localStorage.su_token||'',teacher=null,view='home',data={},examState=null;
+const T={
+id:{tag:'Ujian daring untuk sekolah',choose:'Silakan pilih peran Anda',student:'Siswa',teacher:'Guru',studentD:'Kerjakan ujian dengan Kode Guru dan Kode Ujian Pribadi.',teacherD:'Kelola kelas, soal, ujian, dan hasil.',help:'Bantuan',back:'Kembali',home:'Beranda',classes:'Kelas',bank:'Bank Soal',exams:'Ujian',results:'Hasil',settings:'Pengaturan',enterExam:'Masuk Ujian',teacherCode:'Kode Guru',personalCode:'Kode Ujian Pribadi',start:'Mulai Ujian',signIn:'Masuk',register:'Daftar',name:'Nama Guru',school:'Nama Sekolah',email:'Alamat Email',password:'Kata Sandi',loading:'Mohon tunggu…',save:'Simpan',del:'Hapus',edit:'Ubah',add:'Tambah',search:'Cari',submit:'Kumpulkan Jawaban',prev:'Sebelumnya',next:'Berikutnya',flag:'Tandai Ragu-Ragu',timeLeft:'Sisa Waktu',score:'Nilai',rank:'Peringkat Kelas',logout:'Keluar',confirm:'Konfirmasi Ujian',duration:'Durasi',minutes:'menit',questions:'soal',subject:'Mata Pelajaran',class:'Kelas',title:'Judul Ujian',createExam:'Buat Ujian',importWord:'Impor Word',importExcel:'Impor Excel',manual:'Tambah Manual',preview:'Pratinjau',randomCode:'Acak Kode',copyAll:'Salin Semua Kode',download:'Unduh Excel',reset:'Reset',violations:'Pelanggaran',status:'Status',studentName:'Nama Siswa',nis:'NIS',addClass:'Tambah Kelas',addStudent:'Tambah Siswa',importStudents:'Impor Siswa',newPassword:'Kata Sandi Baru',currentPassword:'Kata Sandi Saat Ini',changePassword:'Ganti Kata Sandi',showScore:'Tampilkan nilai langsung kepada siswa',shuffleQ:'Acak urutan soal',shuffleO:'Acak urutan pilihan',openAt:'Jadwal dibuka',closeAt:'Jadwal ditutup',manualOpen:'Ujian dibuka (manual)',closeExam:'Tutup Ujian',openExam:'Buka Ujian',deleteExam:'Hapus Ujian',pickQuestions:'Pilih soal dari Bank Soal',pg:'Pilihan Ganda',essay:'Esai',weight:'Bobot',guide:'Pedoman jawaban',key:'Kunci jawaban',image:'Gambar soal',saved:'Tersimpan',autosave:'Jawaban tersimpan otomatis',warnLeave:'Peringatan: jangan keluar dari halaman ujian. Keluar halaman tercatat sebagai pelanggaran.',doneTitle:'Ujian Selesai',doneMsg:'Terima kasih. Jawaban Anda telah terkirim dan Anda telah keluar dari ujian.',scoreHidden:'Nilai akan diumumkan oleh guru Anda.',pendingEssay:'Nilai esai menunggu penilaian guru.',helpTitle:'Bantuan',teacherGuide:'Panduan Guru',studentGuide:'Panduan Siswa',allClasses:'Semua',totalStudents:'Total Siswa',activeExams:'Ujian',recent:'Ujian Terakhir',noData:'Belum ada data.',confirmSubmit:'Apakah Anda yakin ingin mengumpulkan jawaban? Jawaban tidak dapat diubah setelah dikumpulkan.',unanswered:'soal belum terjawab',welcome:'Selamat datang',readyExam:'Siap membuat ujian hari ini?',createNow:'Buat Ujian Baru',examInfo:'Informasi Ujian',rules:'Pastikan koneksi internet stabil. Waktu berjalan setelah tombol Mulai Ujian ditekan.',cancel:'Batal',correct:'Jawaban benar',option:'Pilihan',questionText:'Teks soal',deleteAll:'Hapus Semua Soal Terpilih',manualEssay:'Nilai Esai Manual',recap:'Rekap Nilai',code:'Kode',actions:'Tindakan',submitted:'Sudah mengumpulkan',doing:'Sedang mengerjakan',ready:'Belum mulai',copy:'Salin',language:'Bahasa'},
+en:{tag:'Online examinations for schools',choose:'Please select your role',student:'Student',teacher:'Teacher',studentD:'Take an exam with your Teacher Code and Personal Exam Code.',teacherD:'Manage classes, questions, exams, and results.',help:'Help',back:'Back',home:'Home',classes:'Classes',bank:'Question Bank',exams:'Exams',results:'Results',settings:'Settings',enterExam:'Enter Exam',teacherCode:'Teacher Code',personalCode:'Personal Exam Code',start:'Start Exam',signIn:'Sign In',register:'Register',name:'Teacher Name',school:'School Name',email:'Email Address',password:'Password',loading:'Please wait…',save:'Save',del:'Delete',edit:'Edit',add:'Add',search:'Search',submit:'Submit Answers',prev:'Previous',next:'Next',flag:'Mark for Review',timeLeft:'Time Remaining',score:'Score',rank:'Class Ranking',logout:'Sign Out',confirm:'Exam Confirmation',duration:'Duration',minutes:'minutes',questions:'questions',subject:'Subject',class:'Class',title:'Exam Title',createExam:'Create Exam',importWord:'Import Word',importExcel:'Import Excel',manual:'Add Manually',preview:'Preview',randomCode:'Generate New Code',copyAll:'Copy All Codes',download:'Download Excel',reset:'Reset',violations:'Violations',status:'Status',studentName:'Student Name',nis:'Student ID',addClass:'Add Class',addStudent:'Add Student',importStudents:'Import Students',newPassword:'New Password',currentPassword:'Current Password',changePassword:'Change Password',showScore:'Show scores to students immediately',shuffleQ:'Shuffle question order',shuffleO:'Shuffle answer options',openAt:'Opens at',closeAt:'Closes at',manualOpen:'Exam is open (manual)',closeExam:'Close Exam',openExam:'Open Exam',deleteExam:'Delete Exam',pickQuestions:'Select questions from the Question Bank',pg:'Multiple Choice',essay:'Essay',weight:'Weight',guide:'Answer guide',key:'Answer key',image:'Question image',saved:'Saved',autosave:'Answers are saved automatically',warnLeave:'Warning: please remain on the exam page. Leaving the page is recorded as a violation.',doneTitle:'Exam Completed',doneMsg:'Thank you. Your answers have been submitted and you have left the exam.',scoreHidden:'Your score will be announced by your teacher.',pendingEssay:'Essay scores are awaiting teacher grading.',helpTitle:'Help',teacherGuide:'Teacher Guide',studentGuide:'Student Guide',allClasses:'All',totalStudents:'Total Students',activeExams:'Exams',recent:'Recent Exams',noData:'No data available yet.',confirmSubmit:'Are you sure you want to submit your answers? They cannot be changed after submission.',unanswered:'questions unanswered',welcome:'Welcome',readyExam:'Ready to create an exam today?',createNow:'Create New Exam',examInfo:'Exam Information',rules:'Please ensure a stable internet connection. The timer starts when you select Start Exam.',cancel:'Cancel',correct:'Correct answer',option:'Option',questionText:'Question text',deleteAll:'Delete Selected Questions',manualEssay:'Manual Essay Scores',recap:'Score Summary',code:'Code',actions:'Actions',submitted:'Submitted',doing:'In progress',ready:'Not started',copy:'Copy',language:'Language'}};
+const t=k=>T[lang][k]||k;
+async function api(path,opt={}){const r=await fetch(path,{method:opt.method||'GET',headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Terjadi kesalahan.');return d}
+function head(){return `<div class="top"><img src="/logo.png" alt="SiapUjian"><div><b>Siap<span>Ujian</span></b><small>exam.riellabs.web.id</small></div>
+<div class="lang"><button class="${lang==='id'?'on':''}" onclick="setLang('id')">ID</button><button class="${lang==='en'?'on':''}" onclick="setLang('en')">EN</button></div></div>`}
+function setLang(l){lang=l;localStorage.su_lang=l;document.documentElement.lang=l;render()}
+function foot(){return `<div class="foot">SiapUjian · Riel Labs · exam.riellabs.web.id</div>`}
+function nav(){const items=[['home','🏠',t('home')],['classes','👥',t('classes')],['bank','🗂️',t('bank')],['exams','📝',t('exams')],['results','📊',t('results')],['settings','⚙️',t('settings')]];
+ $('#nav').innerHTML=teacher&&!examState?`<div class="nav">${items.map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join('')}</div>`:''}
+async function go(v){view=v;await render()}
+async function render(){nav();const app=$('#app');app.className='wrap'+(teacher?' wide':'');
+ try{
+  if(examState)return renderExam();
+  if(view==='home'&&!teacher)return app.innerHTML=head()+`<div class="hero"><h1>SiapUjian</h1><p>${t('tag')}. ${t('choose')}.</p></div>
+   <div class="role"><button class="card" onclick="go('student')"><div class="ic">🎓</div><h2>${t('student')}</h2><p>${t('studentD')}</p></button>
+   <button class="card" onclick="go('teacherAuth')"><div class="ic">👩‍🏫</div><h2>${t('teacher')}</h2><p>${t('teacherD')}</p></button></div>
+   <button class="btn2" onclick="go('help')">❓ ${t('help')}</button>`+foot();
+  if(view==='help')return renderHelp(app);
+  if(view==='student')return app.innerHTML=head()+`<div class="card"><h2>${t('enterExam')}</h2><div id="msg"></div>
+   <label>${t('teacherCode')}</label><input id="tc" placeholder="GURU-XXXXXX" style="text-transform:uppercase">
+   <label>${t('personalCode')}</label><input id="pc" style="text-transform:uppercase">
+   <button class="btn" onclick="studentEnter()">${t('enterExam')} →</button><button class="btn2" onclick="go('home')">${t('back')}</button></div>`+foot();
+  if(view==='studentConfirm'){const d=data.confirm;return app.innerHTML=head()+`<div class="card"><h2>${t('confirm')}</h2>
+   <div class="row"><div class="grow"><b>${esc(d.student)}</b><div class="muted">${esc(d.class_name)} · ${esc(d.school)}</div></div><span class="pill">✓</span></div>
+   <div class="row"><span class="grow">${t('title')}</span><b>${esc(d.exam.title)}</b></div>
+   <div class="row"><span class="grow">${t('subject')}</span><b>${esc(d.exam.subject)}</b></div>
+   <div class="row"><span class="grow">${t('duration')}</span><b>${d.exam.duration} ${t('minutes')}</b></div>
+   <div class="alert">⚠ ${t('rules')}</div><div id="msg"></div>
+   <button class="btn" onclick="studentStart()">▶ ${t('start')}</button><button class="btn2" onclick="go('home')">${t('cancel')}</button></div>`+foot()}
+  if(view==='studentDone'){const d=data.done;return app.innerHTML=head()+`<div class="card" style="text-align:center"><div class="ic" style="margin:0 auto 12px">✅</div>
+   <h2>${t('doneTitle')}</h2><p class="muted">${t('doneMsg')}</p>
+   ${d.show_score?`<div class="stat">${d.score}</div><p>${t('score')}${d.rank?` · ${t('rank')} ${d.rank}`:''}</p>${d.pending_essay?`<div class="alert">${t('pendingEssay')}</div>`:''}
+   ${d.board?`<h2 class="sec" style="text-align:left">${t('rank')}</h2>`+d.board.map(b=>`<div class="row"><b>${b.rank}.</b><span class="grow" style="text-align:left">${esc(b.name)}</span><b>${b.score}</b></div>`).join(''):''}`
+   :`<div class="ok">${t('scoreHidden')}</div>`}
+   <button class="btn" onclick="go('home')">${t('home')}</button></div>`+foot()}
+  if(view==='teacherAuth'){const mode=data.authMode||'login';return app.innerHTML=head()+`<div class="card"><h2>${t('teacher')}</h2>
+   <div class="tabs"><button class="${mode==='login'?'on':''}" onclick="data.authMode='login';render()">${t('signIn')}</button>
+   <button class="${mode==='register'?'on':''}" onclick="data.authMode='register';render()">${t('register')}</button></div><div id="msg"></div>
+   ${mode==='register'?`<label>${t('name')}</label><input id="nm"><label>${t('school')}</label><input id="sc">`:''}
+   <label>${t('email')}</label><input id="em" type="email"><label>${t('password')}</label><input id="pw" type="password">
+   <button class="btn" onclick="teacherAuth()">${mode==='login'?t('signIn'):t('register')} →</button>
+   <button class="btn2" onclick="go('home')">${t('back')}</button></div>`+foot()}
+  if(!teacher){view='home';return render()}
+  if(view==='home'){const d=await api('/api/dashboard');return app.innerHTML=head()+`
+   <div class="hero"><h1>${t('welcome')}, ${esc(teacher.name)}</h1><p>${esc(teacher.school)} · ${t('teacherCode')}: <b>${esc(teacher.teacher_code)}</b></p>
+   <button class="btn sm" onclick="go('examNew')">${t('createNow')} →</button></div>
+   <div class="grid">${[[t('classes'),d.classes],[t('bank'),d.questions],[t('exams'),d.exams],[t('totalStudents'),d.students]].map(x=>`<div class="card"><div class="stat">${x[1]}</div><div class="muted">${x[0]}</div></div>`).join('')}</div>
+   <h2 class="sec">${t('recent')}</h2><div class="card">${d.recent.length?d.recent.map(e=>`<div class="row"><div class="grow"><b>${esc(e.title)}</b><div class="muted">${esc(e.subject)} · ${esc(e.class_name||'')} · ${e.done}/${e.total}</div></div><span class="pill">${e.manual_open?t('submitted')==='x'?'':(lang==='id'?'Terbuka':'Open'):(lang==='id'?'Tertutup':'Closed')}</span></div>`).join(''):`<p class="muted">${t('noData')}</p>`}</div>`+foot()}
+  if(view==='classes')return renderClasses(app);
+  if(view==='bank')return renderBank(app);
+  if(view==='exams')return renderExams(app);
+  if(view==='examNew')return renderExamNew(app);
+  if(view==='results')return renderResults(app);
+  if(view==='resultDetail')return renderResultDetail(app);
+  if(view==='settings')return app.innerHTML=head()+`<div class="card"><h2>${t('settings')}</h2><div id="msg"></div>
+   <label>${t('name')}</label><input id="sname" value="${esc(teacher.name)}">
+   <label>${t('school')}</label><input id="sschool" value="${esc(teacher.school)}">
+   <label>${t('teacherCode')}</label><input id="scode" value="${esc(teacher.teacher_code)}" style="text-transform:uppercase">
+   <button class="btn2 sm" onclick="randomCode()">🔀 ${t('randomCode')}</button>
+   <button class="btn" onclick="saveSettings()">${t('save')}</button>
+   <label>${t('language')}</label><select onchange="setLang(this.value)"><option value="id" ${lang==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${lang==='en'?'selected':''}>English</option></select>
+   <h2 class="sec">${t('changePassword')}</h2><label>${t('currentPassword')}</label><input id="cpw" type="password">
+   <label>${t('newPassword')}</label><input id="npw" type="password"><button class="btn2" onclick="changePw()">${t('changePassword')}</button>
+   <button class="btn2" onclick="go('help')">❓ ${t('help')}</button>
+   <button class="btn2" onclick="logout()">${t('logout')}</button></div>`+foot();
+ }catch(e){app.innerHTML=head()+`<div class="err">${esc(e.message)}</div><button class="btn2" onclick="go('home')">${t('back')}</button>`}
+ nav()}
+function msg(m,ok){const el=$('#msg');if(el)el.innerHTML=`<div class="${ok?'ok':'err'}">${esc(m)}</div>`}
+async function teacherAuth(){try{const mode=data.authMode||'login';
+ const body=mode==='register'?{name:$('#nm').value,school:$('#sc').value,email:$('#em').value,password:$('#pw').value}:{email:$('#em').value,password:$('#pw').value};
+ const d=await api('/api/'+mode,{method:'POST',body});token=d.token;localStorage.su_token=token;teacher=d.teacher;view='home';render()}catch(e){msg(e.message)}}
+async function logout(){try{await api('/api/logout',{method:'POST',body:{}})}catch{}token='';teacher=null;localStorage.removeItem('su_token');view='home';render()}
+async function studentEnter(){try{data.confirm=await api('/api/student/enter',{method:'POST',body:{teacher_code:$('#tc').value,code:$('#pc').value}});view='studentConfirm';render()}catch(e){msg(e.message)}}
+async function studentStart(){try{const d=await api('/api/student/start',{method:'POST',body:{participant_id:data.confirm.participant_id}});
+ examState={pid:data.confirm.participant_id,qs:d.questions,answers:d.answers||{},flags:new Set(d.flags||[]),violations:d.violations||0,idx:0,started:d.started,duration:d.duration,title:data.confirm.exam.title,subject:data.confirm.exam.subject};
+ render()}catch(e){msg(e.message)}}
+function isRtl(s){return /[\u0600-\u06FF]/.test(s||'')}
+function renderExam(){nav();const s=examState,q=s.qs[s.idx];const left=Math.max(0,s.started+s.duration*60000-Date.now());
+ const mm=String(Math.floor(left/60000)).padStart(2,'0'),ss=String(Math.floor(left%60000/1000)).padStart(2,'0');
+ $('#app').className='wrap';$('#app').innerHTML=head()+`<div class="card">
+ <div class="row"><div class="grow"><b>${esc(s.subject)}</b><div class="muted">${esc(s.title)} · ${s.idx+1}/${s.qs.length}</div></div><span class="timer">⏱ ${mm}:${ss}</span></div>
+ <div class="alert">⚠ ${t('warnLeave')}</div>
+ <span class="pill">${q.type==='pg'?t('pg'):t('essay')}</span> <span class="pill">${t('weight')} ${q.weight}</span>
+ <div class="${isRtl(q.text)?'rtl':''}" style="font-size:18px;font-weight:700;margin:14px 0">${esc(q.text)}</div>
+ ${q.image?`<img class="qimg" src="${q.image}">`:''}
+ ${q.type==='pg'?q.options.map((o,i)=>`<button class="opt ${String(s.answers[q.id])===String(o.i)?'sel':''}" onclick="answer('${q.id}',${o.i})"><b>${'ABCDE'[i]}.</b> ${esc(o.text)}</button>`).join('')
+ :`<textarea rows="6" placeholder="${lang==='id'?'Tulis jawaban Anda di sini.':'Write your answer here.'}" oninput="answer('${q.id}',this.value)">${esc(s.answers[q.id]||'')}</textarea>`}
+ <div class="muted" style="margin-top:10px">☁ ${t('autosave')} · ${Object.keys(s.answers).filter(k=>s.answers[k]!==''&&s.answers[k]!==undefined).length}/${s.qs.length}</div>
+ <button class="btn2 sm" onclick="toggleFlag()">🚩 ${t('flag')}</button>
+ <div class="qnav">${s.qs.map((x,i)=>`<button class="${s.flags.has(x.id)?'flag':(s.answers[x.id]!==undefined&&s.answers[x.id]!==''?'done':'')} ${i===s.idx?'cur':''}" onclick="examState.idx=${i};render()">${i+1}</button>`).join('')}</div>
+ <div style="display:flex;gap:10px"><button class="btn2" ${s.idx===0?'disabled':''} onclick="examState.idx--;render()">← ${t('prev')}</button>
+ ${s.idx<s.qs.length-1?`<button class="btn" onclick="examState.idx++;render()">${t('next')} →</button>`:`<button class="btn" onclick="submitExam()">${t('submit')}</button>`}</div>
+ ${s.idx<s.qs.length-1?`<button class="btn" onclick="submitExam()">${t('submit')}</button>`:''}</div>`+foot();
+ clearInterval(window._tm);window._tm=setInterval(()=>{if(!examState)return clearInterval(window._tm);
+  if(Date.now()>examState.started+examState.duration*60000){clearInterval(window._tm);submitExam(true)}else renderExam()},1000)}
+function answer(id,v){examState.answers[id]=v;if(examState.qs[examState.idx].type==='pg')render();saveSoon()}
+let saveT;function saveSoon(){clearTimeout(saveT);saveT=setTimeout(saveExam,800)}
+async function saveExam(){if(!examState)return;try{await api('/api/student/save',{method:'POST',body:{participant_id:examState.pid,answers:examState.answers,flags:[...examState.flags],violations:examState.violations}})}catch{}}
+setInterval(()=>{if(examState)saveExam()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&examState){examState.violations++;saveExam();
+ if(examState.violations>=2){submitExam(true)}else alert(t('warnLeave'))}});
+function toggleFlag(){const id=examState.qs[examState.idx].id;examState.flags.has(id)?examState.flags.delete(id):examState.flags.add(id);render();saveSoon()}
+async function submitExam(auto){if(!examState)return;const un=examState.qs.filter(q=>examState.answers[q.id]===undefined||examState.answers[q.id]==='').length;
+ if(!auto&&!confirm((un?un+' '+t('unanswered')+'. ':'')+t('confirmSubmit')))return;
+ try{data.done=await api('/api/student/submit',{method:'POST',body:{participant_id:examState.pid,answers:examState.answers,violations:examState.violations}});
+  examState=null;clearInterval(window._tm);view='studentDone';render()}catch(e){alert(e.message)}}
+async function saveSettings(){try{const d=await api('/api/settings',{method:'POST',body:{name:$('#sname').value,school:$('#sschool').value,teacher_code:$('#scode').value}});teacher=d.teacher;msg(t('saved'),1);render()}catch(e){msg(e.message)}}
+async function randomCode(){if(!confirm(lang==='id'?'Kode Guru lama akan berhenti berlaku. Lanjutkan?':'Your current Teacher Code will stop working. Continue?'))return;
+ try{const d=await api('/api/settings',{method:'POST',body:{random_code:true}});teacher=d.teacher;render()}catch(e){msg(e.message)}}
+async function changePw(){try{await api('/api/settings',{method:'POST',body:{current_password:$('#cpw').value,new_password:$('#npw').value}});msg(t('saved'),1)}catch(e){msg(e.message)}}
+function renderHelp(app){const id=lang==='id';app.innerHTML=head()+`<div class="card"><h2>${t('helpTitle')}</h2>
+ <h2 class="sec">${t('teacherGuide')}</h2><ol>${(id?[
+ 'Daftar atau masuk sebagai Guru dengan nama guru, nama sekolah, alamat email, dan kata sandi.',
+ 'Buat kelas, kemudian masukkan siswa secara manual atau impor dari Excel, CSV, atau Word.',
+ 'Siapkan soal di Bank Soal secara manual atau impor dari Word dan Excel.',
+ 'Buat ujian, pilih soal, atur jadwal, durasi pengerjaan, acak soal, dan tampilan nilai.',
+ 'Sampaikan Kode Guru kepada kelas dan Kode Ujian Pribadi kepada masing-masing siswa.',
+ 'Lihat Hasil untuk rekap nilai, peringkat, pelanggaran, penilaian esai manual, dan unduhan Excel.']:[
+ 'Register or sign in as a Teacher with your teacher name, school name, email address, and password.',
+ 'Create a class, then add students manually or import them from Excel, CSV, or Word.',
+ 'Prepare questions in the Question Bank manually or import them from Word and Excel.',
+ 'Create an exam, select questions, and set the schedule, working duration, shuffling, and score visibility.',
+ 'Give the Teacher Code to the class and each Personal Exam Code to its respective student.',
+ 'Open Results for score summaries, rankings, violations, manual essay grading, and Excel downloads.']).map(x=>`<li style="margin:8px 0">${x}</li>`).join('')}</ol>
+ <h2 class="sec">${t('studentGuide')}</h2><ol>${(id?[
+ 'Pilih Siswa, kemudian masukkan Kode Guru dan Kode Ujian Pribadi Anda.',
+ 'Periksa informasi ujian, kemudian tekan Mulai Ujian. Waktu berjalan sejak tombol ditekan.',
+ 'Kerjakan soal, tandai soal yang ragu-ragu, dan tetap berada di halaman ujian.',
+ 'Keluar dari halaman satu kali menimbulkan peringatan; dua kali menyebabkan jawaban terkumpul otomatis.',
+ 'Tekan Kumpulkan Jawaban untuk menyelesaikan. Kode Anda tidak dapat digunakan lagi setelah pengumpulan.']:[
+ 'Select Student, then enter your Teacher Code and Personal Exam Code.',
+ 'Check the exam information, then select Start Exam. The timer starts at that moment.',
+ 'Answer the questions, mark uncertain questions for review, and remain on the exam page.',
+ 'Leaving the page once triggers a warning; leaving twice submits your answers automatically.',
+ 'Select Submit Answers to finish. Your code cannot be used again after submission.']).map(x=>`<li style="margin:8px 0">${x}</li>`).join('')}</ol>
+ <button class="btn2" onclick="go('${teacher?'settings':'home'}')">${t('back')}</button></div>`+foot()}
+// ---------- kelas ----------
+async function renderClasses(app){const d=await api('/api/classes');data.classes=d.classes;
+ app.innerHTML=head()+`<h2 class="sec">${t('classes')}</h2><div class="card"><div id="msg"></div>
+ <label>${t('addClass')}</label><input id="cname" placeholder="XII-1"><button class="btn" onclick="addClass()">${t('add')}</button></div>
+ ${d.classes.map(c=>`<div class="card" style="margin-top:12px"><div class="row"><div class="grow"><b>${esc(c.name)}</b><div class="muted">${c.n} ${t('student')}</div></div>
+ <button class="btn2 sm" onclick="openClass('${c.id}')">${t('studentName')}</button>
+ <button class="btn2 sm" onclick="delClass('${c.id}')">${t('del')}</button></div><div id="cls-${c.id}"></div></div>`).join('')}`+foot()}
+async function addClass(){try{await api('/api/classes',{method:'POST',body:{name:$('#cname').value}});render()}catch(e){msg(e.message)}}
+async function delClass(id){if(confirm(t('del')+'?')){await api('/api/classes/'+id,{method:'DELETE'});render()}}
+async function openClass(cid){const d=await api('/api/students?class_id='+cid);data.curClass=cid;
+ $('#cls-'+cid).innerHTML=`<div class="row"><b class="grow">${t('importStudents')}</b></div>
+ <button class="btn2 sm" onclick="pickFile('studentsExcel','${cid}')">📗 ${t('importExcel')}/CSV</button>
+ <button class="btn2 sm" onclick="pickFile('studentsWord','${cid}')">📘 ${t('importWord')}</button>
+ <label>${t('nis')}</label><input id="nis"><label>${t('studentName')}</label><input id="sname2">
+ <button class="btn sm" onclick="addStudent('${cid}')">${t('addStudent')}</button><div id="prev"></div>
+ ${d.students.map(s=>`<div class="row"><span class="grow"><b>${esc(s.name)}</b> <span class="muted">${esc(s.nis||'')}</span></span>
+ <button class="btn2 sm" onclick="delStudent('${s.id}','${cid}')">${t('del')}</button></div>`).join('')||`<p class="muted">${t('noData')}</p>`}`}
+async function addStudent(cid){await api('/api/students',{method:'POST',body:{class_id:cid,students:[{nis:$('#nis').value,name:$('#sname2').value}]}});openClass(cid)}
+async function delStudent(id,cid){await api('/api/students/'+id,{method:'DELETE'});openClass(cid)}
+// ---------- bank soal ----------
+async function renderBank(app){const d=await api('/api/questions');data.questions=d.questions;
+ const subs=[...new Set(d.questions.map(q=>q.subject))];
+ app.innerHTML=head()+`<h2 class="sec">${t('bank')}</h2><div class="card"><div id="msg"></div>
+ <button class="btn2 sm" onclick="pickFile('qWord')">📘 ${t('importWord')} .docx</button>
+ <button class="btn2 sm" onclick="pickFile('qExcel')">📗 ${t('importExcel')}/CSV</button>
+ <button class="btn sm" onclick="editQuestion()">＋ ${t('manual')}</button>
+ <div id="qform"></div><div id="prev"></div>
+ <input id="qsearch" placeholder="${t('search')}…" oninput="filterQ(this.value)" style="margin-top:12px">
+ <div style="margin:10px 0"><button class="chip" onclick="filterSub('')">${t('allClasses')}</button> ${subs.map(s=>`<button class="chip" onclick="filterSub('${esc(s)}')">${esc(s)}</button>`).join(' ')}</div>
+ <div id="qlist">${qList(d.questions)}</div></div>`+foot()}
+function qList(qs){return qs.map(q=>`<div class="row"><input type="checkbox" class="qsel" value="${q.id}" style="width:auto">
+ <div class="grow"><span class="pill">${q.type==='pg'?t('pg'):t('essay')}</span> <span class="pill">${esc(q.subject)}</span>
+ <div class="${isRtl(q.text)?'rtl':''}"><b>${esc(q.text.slice(0,120))}</b></div>
+ <div class="muted">${q.type==='pg'?q.options.map((o,i)=>'ABCDE'[i]+'. '+esc(o)).join(' · ')+' · '+t('key')+': '+'ABCDE'[+q.answer_key]:t('guide')+': '+esc(q.guide||'-')} · ${t('weight')} ${q.weight}</div></div>
+ <button class="btn2 sm" onclick="editQuestion('${q.id}')">${t('edit')}</button>
+ <button class="btn2 sm" onclick="delQ('${q.id}')">${t('del')}</button></div>`).join('')||`<p class="muted">${t('noData')}</p>`}
+function filterQ(v){$('#qlist').innerHTML=qList(data.questions.filter(q=>(q.text+q.subject).toLowerCase().includes(v.toLowerCase())))}
+function filterSub(s){$('#qlist').innerHTML=qList(s?data.questions.filter(q=>q.subject===s):data.questions)}
+async function delQ(id){if(confirm(t('del')+'?')){await api('/api/questions/delete',{method:'POST',body:{ids:[id]}});render()}}
+function editQuestion(id){const q=(data.questions||[]).find(x=>x.id===id)||{type:'pg',options:['','','',''],weight:1,subject:'',text:'',answer_key:0,guide:'',image:''};
+ data.editQ=q;$('#qform').innerHTML=`<div class="card" style="margin-top:12px"><label>${t('subject')}</label><input id="fsub" value="${esc(q.subject)}">
+ <label>${lang==='id'?'Jenis Soal':'Question Type'}</label><select id="ftype" onchange="editType(this.value)"><option value="pg" ${q.type==='pg'?'selected':''}>${t('pg')}</option><option value="esai" ${q.type==='esai'?'selected':''}>${t('essay')}</option></select>
+ <label>${t('questionText')}</label><textarea id="ftext" rows="3">${esc(q.text)}</textarea>
+ <div id="fopts">${q.type==='pg'?[0,1,2,3,4].map(i=>`<label>${t('option')} ${'ABCDE'[i]}</label><input id="fo${i}" value="${esc(q.options[i]||'')}">`).join('')+
+ `<label>${t('key')}</label><select id="fkey">${[0,1,2,3,4].map(i=>`<option value="${i}" ${+q.answer_key===i?'selected':''}>${'ABCDE'[i]}</option>`).join('')}</select>`
+ :`<label>${t('guide')}</label><input id="fguide" value="${esc(q.guide||'')}" placeholder="jawaban | alternatif">`}</div>
+ <label>${t('weight')}</label><input id="fw" type="number" min="1" value="${q.weight}">
+ <label>${t('image')}</label><input type="file" accept="image/*" onchange="qImage(this)">${q.image?`<img class="qimg" src="${q.image}">`:''}
+ <button class="btn" onclick="saveQuestion()">${t('save')}</button></div>`;$('#qform').scrollIntoView()}
+function editType(ty){const q=data.editQ;q.type=ty;q.text=$('#ftext').value;q.subject=$('#fsub').value;editQuestion(q.id)}
+function qImage(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{data.editQ.image=r.result;editQuestion(data.editQ.id)};r.readAsDataURL(f)}
+async function saveQuestion(){const q=data.editQ;const ty=$('#ftype').value;
+ const out={id:q.id,subject:$('#fsub').value||'Umum',type:ty,text:$('#ftext').value,weight:+$('#fw').value||1,image:q.image||'',
+  options:ty==='pg'?[0,1,2,3,4].map(i=>$('#fo'+i).value).filter((x,i,a)=>x||i<2):[],
+  answer_key:ty==='pg'?+$('#fkey').value:'',guide:ty==='esai'?$('#fguide').value:''};
+ await api('/api/questions',{method:'POST',body:{questions:[out]}});render()}
+// ---------- ujian ----------
+async function renderExams(app){const d=await api('/api/exams');
+ app.innerHTML=head()+`<h2 class="sec">${t('exams')}</h2><button class="btn" onclick="go('examNew')">＋ ${t('createExam')}</button>
+ ${d.exams.map(e=>`<div class="card" style="margin-top:12px"><div class="row"><div class="grow"><b>${esc(e.title)}</b>
+ <div class="muted">${esc(e.subject)} · ${esc(e.class_name||'')} · ${e.qn} ${t('questions')} · ${e.done}/${e.total}</div></div>
+ <span class="pill ${e.manual_open?'':'warn'}">${e.manual_open?(lang==='id'?'Terbuka':'Open'):(lang==='id'?'Tertutup':'Closed')}</span></div>
+ <button class="btn2 sm" onclick="toggleExam('${e.id}')">${e.manual_open?t('closeExam'):t('openExam')}</button>
+ <button class="btn2 sm" onclick="openResult('${e.id}')">${t('results')}</button>
+ <button class="btn2 sm" onclick="delExam('${e.id}')">${t('deleteExam')}</button></div>`).join('')||`<p class="muted">${t('noData')}</p>`}`+foot()}
+async function toggleExam(id){await api(`/api/exams/${id}/toggle`,{method:'POST',body:{}});render()}
+async function delExam(id){if(confirm(t('deleteExam')+'?')){await api('/api/exams/'+id,{method:'DELETE'});render()}}
+async function renderExamNew(app){const[cl,qs]=await Promise.all([api('/api/classes'),api('/api/questions')]);data.questions=qs.questions;
+ app.innerHTML=head()+`<div class="card"><h2>${t('createExam')}</h2><div id="msg"></div>
+ <label>${t('title')}</label><input id="etitle"><label>${t('subject')}</label><input id="esub">
+ <label>${t('class')}</label><select id="eclass">${cl.classes.map(c=>`<option value="${c.id}">${esc(c.name)} (${c.n})</option>`).join('')}</select>
+ <label>${t('duration')} (${t('minutes')})</label><input id="edur" type="number" value="60" min="1">
+ <label>${t('openAt')}</label><input id="eopen" type="datetime-local"><label>${t('closeAt')}</label><input id="eclose" type="datetime-local">
+ <label class="switch"><input type="checkbox" id="emanual" checked> ${t('manualOpen')}</label>
+ <label class="switch"><input type="checkbox" id="eshow"> ${t('showScore')}</label>
+ <label class="switch"><input type="checkbox" id="eshq" checked> ${t('shuffleQ')}</label>
+ <label class="switch"><input type="checkbox" id="esho" checked> ${t('shuffleO')}</label>
+ <h2 class="sec">${t('pickQuestions')}</h2>
+ <button class="btn2 sm" onclick="pickFile('qWord')">📘 ${t('importWord')}</button>
+ <button class="btn2 sm" onclick="pickFile('qExcel')">📗 ${t('importExcel')}</button><div id="prev"></div>
+ <div id="qlist">${qList(qs.questions)}</div>
+ <button class="btn" onclick="createExam()">${t('createExam')} →</button>
+ <div id="codes"></div></div>`+foot()}
+async function createExam(){try{const ids=[...document.querySelectorAll('.qsel:checked')].map(x=>x.value);
+ const d=await api('/api/exams',{method:'POST',body:{title:$('#etitle').value,subject:$('#esub').value,class_id:$('#eclass').value,
+  duration:+$('#edur').value,open_at:$('#eopen').value?new Date($('#eopen').value).getTime():null,
+  close_at:$('#eclose').value?new Date($('#eclose').value).getTime():null,manual_open:$('#emanual').checked,
+  show_score:$('#eshow').checked,shuffle_q:$('#eshq').checked,shuffle_o:$('#esho').checked,question_ids:ids}});
+ data.lastCodes=d.participants;
+ $('#codes').innerHTML=`<div class="ok">${t('teacherCode')}: <b>${esc(teacher.teacher_code)}</b></div>
+ <button class="btn2 sm" onclick="copyCodes()">📋 ${t('copyAll')}</button>`+
+ d.participants.map(p=>`<div class="row"><span class="grow"><b>${esc(p.name)}</b> <span class="muted">${esc(p.nis||'')}</span></span><b>${p.code}</b></div>`).join('');
+ $('#codes').scrollIntoView()}catch(e){msg(e.message)}}
+function copyCodes(){navigator.clipboard.writeText((data.lastCodes||[]).map(p=>`${p.name}\t${p.nis||''}\t${p.code}`).join('\n'));alert(t('saved'))}
+// ---------- hasil ----------
+async function renderResults(app){const d=await api('/api/exams');
+ app.innerHTML=head()+`<h2 class="sec">${t('results')}</h2>${d.exams.map(e=>`<div class="card" style="margin-top:12px">
+ <div class="row"><div class="grow"><b>${esc(e.title)}</b><div class="muted">${esc(e.subject)} · ${esc(e.class_name||'')} · ${e.done}/${e.total}</div></div>
+ <button class="btn2 sm" onclick="openResult('${e.id}')">${t('recap')}</button></div></div>`).join('')||`<p class="muted">${t('noData')}</p>`}`+foot()}
+async function openResult(id){data.resultId=id;view='resultDetail';render()}
+async function renderResultDetail(app){const d=await api(`/api/exams/${data.resultId}/results`);data.result=d;
+ const done=d.participants.filter(p=>p.status==='submitted');const avg=done.length?(done.reduce((a,p)=>a+(p.score_total||0),0)/done.length).toFixed(1):'-';
+ app.innerHTML=head()+`<div class="card"><h2>${esc(d.exam.title)} — ${t('recap')}</h2>
+ <div class="grid"><div><div class="stat">${avg}</div><div class="muted">${lang==='id'?'Rata-rata':'Average'}</div></div>
+ <div><div class="stat">${done.length}/${d.participants.length}</div><div class="muted">${t('submitted')}</div></div></div>
+ <button class="btn2 sm" onclick="downloadRecap()">⬇ ${t('download')}</button>
+ <button class="btn2 sm" onclick="copyCodes2()">📋 ${t('copyAll')}</button>
+ <div style="overflow-x:auto"><table><tr><th>${t('rank')}</th><th>${t('studentName')}</th><th>${t('code')}</th><th>${t('status')}</th><th>PG</th><th>${t('essay')}</th><th>${t('score')}</th><th>${t('violations')}</th><th></th></tr>
+ ${d.participants.map(p=>`<tr><td>${p.rank||'-'}</td><td><b>${esc(p.name)}</b><div class="muted">${esc(p.nis||'')}</div></td><td>${p.code}</td>
+ <td><span class="pill ${p.status==='submitted'?'':p.status==='doing'?'warn':''}">${t(p.status)}</span></td>
+ <td>${p.score_pg??'-'}</td><td>${p.score_essay??'-'}</td><td><b>${p.score_total??'-'}</b></td><td>${p.violations}</td>
+ <td><button class="btn2 sm" onclick="resetP('${p.id}')">${t('reset')}</button>
+ ${d.questions.some(q=>q.type==='esai'&&!q.guide)?`<button class="btn2 sm" onclick="essayGrade('${p.id}')">${t('manualEssay')}</button>`:''}</td></tr>`).join('')}
+ </table></div><div id="grade"></div>
+ <button class="btn2" onclick="go('results')">${t('back')}</button></div>`+foot()}
+function copyCodes2(){navigator.clipboard.writeText(data.result.participants.map(p=>`${p.name}\t${p.nis||''}\t${p.code}`).join('\n'));alert(t('saved'))}
+async function resetP(pid){if(confirm(t('reset')+'?')){await api(`/api/exams/${data.resultId}/reset`,{method:'POST',body:{participant_id:pid}});render()}}
+function essayGrade(pid){const d=data.result,p=d.participants.find(x=>x.id===pid);
+ $('#grade').innerHTML=`<div class="card" style="margin-top:12px"><h2>${t('manualEssay')} — ${esc(p.name)}</h2>`+
+ d.questions.filter(q=>q.type==='esai').map(q=>`<label>${esc(q.text)}</label>
+ <div class="ok">${esc(p.answers[q.id]||'-')}</div>
+ <label>${t('score')} (0–${q.weight})</label><input type="number" min="0" max="${q.weight}" id="g-${q.id}" value="${p.manual[q.id]??''}">`).join('')+
+ `<button class="btn" onclick="saveGrade('${pid}')">${t('save')}</button></div>`;$('#grade').scrollIntoView()}
+async function saveGrade(pid){const manual={};data.result.questions.filter(q=>q.type==='esai').forEach(q=>{const v=$('#g-'+q.id).value;if(v!=='')manual[q.id]=+v});
+ await api(`/api/exams/${data.resultId}/results`,{method:'POST',body:{participant_id:pid,manual}});render()}
+function downloadRecap(){const d=data.result;const rows=[[t('rank'),t('nis'),t('studentName'),t('code'),t('status'),'PG',t('essay'),t('score'),t('violations')],
+ ...d.participants.map(p=>[p.rank||'',p.nis||'',p.name,p.code,p.status,p.score_pg??'',p.score_essay??'',p.score_total??'',p.violations])];
+ const xml=`<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Rekap"><Table>`+
+ rows.map(r=>'<Row>'+r.map(c=>`<Cell><Data ss:Type="${typeof c==='number'?'Number':'String'}">${esc(c)}</Data></Cell>`).join('')+'</Row>').join('')+'</Table></Worksheet></Workbook>';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/vnd.ms-excel'}));a.download='rekap-'+d.exam.title+'.xls';a.click()}
+// ---------- impor berkas ----------
+function pickFile(kind,cid){const i=document.createElement('input');i.type='file';
+ i.accept=kind.includes('Word')?'.docx':'.xlsx,.xls,.csv';i.onchange=()=>importFile(kind,i.files[0],cid);i.click()}
+async function unzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let eocd=-1;
+ for(let i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error('Berkas tidak valid.');
+ const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const files={};
+ for(let n=0;n<count;n++){const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),
+  nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),lho=dv.getUint32(off+42,true);
+  const name=new TextDecoder().decode(u8.slice(off+46,off+46+nlen));
+  const lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true);
+  const start=lho+30+lnlen+lelen,comp=u8.slice(start,start+csize);
+  files[name]=async()=>{if(method===0)return comp;
+   const ds=new DecompressionStream('deflate-raw');const ab=await new Response(new Blob([comp]).stream().pipeThrough(ds)).arrayBuffer();return new Uint8Array(ab)};
+  off+=46+nlen+elen+clen}
+ return files}
+async function docxLines(file){const files=await unzip(await file.arrayBuffer());
+ const xml=new TextDecoder().decode(await files['word/document.xml']());
+ return xml.split(/<\/w:p>/).map(p=>[...p.matchAll(/<w:t[^>]*>([^<]*)<\/w:t>/g)].map(m=>m[1]).join('')
+  .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').trim()).filter(Boolean)}
+async function xlsxRows(file){if(/\.csv$/i.test(file.name)){const txt=await file.text();
+  return txt.split(/\r?\n/).filter(Boolean).map(l=>l.split(/[,;\t]/).map(x=>x.replace(/^"|"$/g,'').trim()))}
+ const files=await unzip(await file.arrayBuffer());let shared=[];
+ if(files['xl/sharedStrings.xml']){const xml=new TextDecoder().decode(await files['xl/sharedStrings.xml']());
+  shared=xml.split(/<\/si>/).map(si=>[...si.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(m=>m[1]).join(''))}
+ const sheetName=Object.keys(files).find(n=>/^xl\/worksheets\/sheet1\.xml$/.test(n))||Object.keys(files).find(n=>n.startsWith('xl/worksheets/'));
+ const xml=new TextDecoder().decode(await files[sheetName]());
+ return xml.split(/<\/row>/).map(r=>{const cells={};let max=-1;
+  for(const m of r.matchAll(/<c r="([A-Z]+)\d+"([^>]*)>(?:<v>([^<]*)<\/v>|<is><t[^>]*>([^<]*)<\/t><\/is>)?/g)){
+   let col=0;for(const ch of m[1])col=col*26+ch.charCodeAt(0)-64;col--;
+   cells[col]=/t="s"/.test(m[2])?shared[+m[3]]||'':(m[4]??m[3]??'');max=Math.max(max,col)}
+  return Array.from({length:max+1},(_,i)=>String(cells[i]??'').trim())}).filter(r=>r.some(Boolean))}
+function parseQuestionsText(lines,subject){const qs=[];let cur=null;
+ const push=()=>{if(cur&&cur.text)qs.push(cur);cur=null};
+ for(const raw of lines){const line=raw.trim();if(!line)continue;
+  if(/^[A-Z]\.\s*(pilihan ganda|esai|uraian)/i.test(line))continue;
+  const qm=line.match(/^\d+\s*[.)]\s*(.+)/);
+  const om=line.match(/^([A-E])\s*[.)]\s*(.+)/);
+  if(qm){push();cur={subject:subject||'Umum',type:'pg',text:qm[1],options:[],answer_key:0,guide:'',weight:1};continue}
+  if(!cur)continue;
+  if(om&&cur.type==='pg'){cur.options['ABCDE'.indexOf(om[1])]=om[2];continue}
+  let m;
+  if(m=line.match(/^kunci\s*:\s*([A-E])/i)){cur.answer_key='ABCDE'.indexOf(m[1].toUpperCase());continue}
+  if(m=line.match(/^tipe\s*:\s*(esai|uraian)/i)){cur.type='esai';continue}
+  if(m=line.match(/^pedoman\s*:\s*(.+)/i)){cur.guide=m[1];cur.type='esai';continue}
+  if(m=line.match(/^bobot\s*:\s*([\d.]+)/i)){cur.weight=+m[1]||1;continue}
+  cur.text+=' '+line}
+ push();return qs}
+function parseQuestionsRows(rows){const head=rows[0].map(h=>h.toLowerCase());const ix=n=>head.findIndex(h=>h.includes(n));
+ const iT=ix('tipe'),iQ=ix('soal'),iK=ix('kunci'),iG=ix('pedoman'),iW=ix('bobot'),iI=ix('gambar'),iS=ix('mapel')>=0?ix('mapel'):ix('mata');
+ const iO=['a','b','c','d','e'].map(c=>head.findIndex(h=>h===c||h==='pilihan '+c));
+ return rows.slice(1).filter(r=>r[iQ]).map(r=>{const esai=/esai|uraian/i.test(r[iT]||'');
+  return{subject:iS>=0?r[iS]||'Umum':'Umum',type:esai?'esai':'pg',text:r[iQ],
+   options:iO.map(i=>i>=0?r[i]||'':'').filter(Boolean),
+   answer_key:Math.max(0,'ABCDE'.indexOf(String(r[iK]||'A').trim().toUpperCase()[0])),
+   guide:iG>=0?r[iG]||'':'',weight:iW>=0?+r[iW]||1:1,image:iI>=0&&/^https?:/.test(r[iI]||'')?'':''}})}
+function parseStudentsRows(rows){const head=rows[0].map(h=>h.toLowerCase());
+ const iN=head.findIndex(h=>h.includes('nama')),iNis=head.findIndex(h=>h.includes('nis')||h.includes('no'));
+ const start=iN>=0?1:0;return rows.slice(start).map(r=>({nis:iNis>=0?r[iNis]||'':(iN===1?r[0]:''),name:(iN>=0?r[iN]:r[r.length-1])||''})).filter(s=>s.name)}
+function parseStudentsText(lines){return lines.map(l=>l.replace(/^\d+\s*[.)]\s*/,'')).filter(l=>l&&!/^(nama|daftar|no\.?)\b/i.test(l))
+ .map(l=>{const m=l.match(/^(\d{3,})\s*[-–\t ]\s*(.+)$/)||l.match(/^(.+?)\s*[-–\t]\s*(\d{3,})$/);
+  return m?( /^\d/.test(m[1])?{nis:m[1],name:m[2].trim()}:{nis:m[2],name:m[1].trim()}):{nis:'',name:l.trim()}})}
+async function importFile(kind,file,cid){if(!file)return;try{
+ if(kind==='qWord'||kind==='qExcel'){const qs=kind==='qWord'?parseQuestionsText(await docxLines(file)):parseQuestionsRows(await xlsxRows(file));
+  if(!qs.length)throw new Error('Tidak ada soal terbaca dari berkas.');
+  data.pendingQ=qs;$('#prev').innerHTML=`<div class="card" style="margin-top:12px"><h2>${t('preview')} — ${qs.length} ${t('questions')}</h2>`+
+   qs.slice(0,20).map((q,i)=>`<div class="row"><b>${i+1}.</b><span class="grow">${esc(q.text)} <span class="pill">${q.type==='pg'?t('pg')+' · '+t('key')+' '+'ABCDE'[q.answer_key]:t('essay')}</span></span></div>`).join('')+
+   `<button class="btn" onclick="saveImportedQ()">${t('save')} ${qs.length} ${t('questions')}</button></div>`;$('#prev').scrollIntoView()}
+ else{const ss=kind==='studentsWord'?parseStudentsText(await docxLines(file)):parseStudentsRows(await xlsxRows(file));
+  if(!ss.length)throw new Error('Tidak ada nama siswa terbaca dari berkas.');
+  data.pendingS=ss;data.pendingCid=cid;$('#prev').innerHTML=`<div class="card" style="margin-top:12px"><h2>${t('preview')} — ${ss.length} ${t('student')}</h2>`+
+   ss.slice(0,30).map((s,i)=>`<div class="row"><b>${i+1}.</b><span class="grow">${esc(s.name)}</span><span class="muted">${esc(s.nis)}</span></div>`).join('')+
+   `<button class="btn" onclick="saveImportedS()">${t('save')} ${ss.length} ${t('student')}</button></div>`;$('#prev').scrollIntoView()}
+ }catch(e){alert(e.message)}}
+async function saveImportedQ(){const d=await api('/api/questions',{method:'POST',body:{questions:data.pendingQ}});alert(t('saved')+': '+d.saved);render()}
+async function saveImportedS(){const d=await api('/api/students',{method:'POST',body:{class_id:data.pendingCid,students:data.pendingS}});alert(t('saved')+': '+d.added);render()}
+// mulai
+(async()=>{if(token){try{teacher=(await api('/api/me')).teacher}catch{token='';localStorage.removeItem('su_token')}}render()})();
+</script></body></html>
